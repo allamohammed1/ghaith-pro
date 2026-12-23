@@ -1,0 +1,44 @@
+x-django: &django
+  DB_HOST: db
+  TRUSTED_PROXIES: 1
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY}
+  ALLOWED_HOSTS: ${SITE_ADDRESS:-localhost}
+  REGIONS: ${REGIONS:-}
+  GEOCODER_URL: ${GEOCODER_URL:-}
+  ESRI_API_KEY: ${ESRI_API_KEY:-}
+  GEOCODER_LOW_VOLUME: ${GEOCODER_LOW_VOLUME:-}
+  STRICT_CATEGORIES: ${STRICT_CATEGORIES:-}
+services:
+  db:
+    image: postgres:17
+    environment: {POSTGRES_USER: ghaith, POSTGRES_DB: ghaith, POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD}"}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "ghaith"], interval: 5s, retries: 20}
+  migrate:  # runs once as the table owner, then exits
+    build: .
+    depends_on: {db: {condition: service_healthy}}
+    environment:
+      <<: *django
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD}
+    command: sh -c "python manage.py migrate --noinput && python manage.py createcachetable && python manage.py secure_db_role"
+  app:  # least-privilege role, not reachable from outside
+    build: .
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    environment:
+      <<: *django
+      DB_USER: ghaith_app
+      DB_PASSWORD: ${APP_DB_PASSWORD}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  proxy:
+    image: caddy:2.10
+    depends_on: [app]
+    environment: {SITE_ADDRESS: "${SITE_ADDRESS:-localhost}"}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    ports: ["${BIND:-127.0.0.1}:80:80", "${BIND:-127.0.0.1}:443:443"]
+    restart: unless-stopped
+volumes: {pgdata: {}, caddy_data: {}}
