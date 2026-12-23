@@ -2,7 +2,7 @@
 
 # GHAITH PRO
 
-## Open-Source Humanitarian Intelligence Platform
+## An Open-Source Humanitarian Operations and Resource Coordination Platform.
 
 **ONE PLATFORM. ONE CORE. REAL HUMANITARIAN OPERATIONS.**
 
