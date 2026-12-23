@@ -84,7 +84,7 @@ Technology should serve humanity.
 
 ## Test status and known issues
 - 36 of 36 Django tests passed on PostgreSQL 18, Python 3.14 (Termux, Android).
-- Not yet run: the Docker Compose start, upgrade and browser checks in CI. Check the CI result.
+- CI passed on commit 0001f60 (GitHub Actions): Django tests, data upgrade and rollback, Docker Compose start and browser tests.
 - On some phones the page header may stay fixed while scrolling.
 - No two-factor login, password recovery or self-registration. No independent security audit or load test.
 
@@ -99,10 +99,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 Caddy (TLS) → Django + DRF → PostgreSQL. HTTP layer in `core/urls.py`, business rules in transactions in `core/services.py`, constraints and triggers in migrations.
 
 ## Run (Docker Compose)
-The Docker setup has not been verified for this release.
-    cp .env.example .env    # fill the three secrets: openssl rand -hex 32
-    docker compose up --build -d
-    docker compose exec app python manage.py createsuperuser
+The Docker Compose start is checked in CI; it has not been tried on a production server.
+
+```bash
+cp .env.example .env    # fill the three secrets; generate each with: openssl rand -hex 32
+docker compose up --build -d
+docker compose exec app python manage.py createsuperuser
+```
 
 Open https://localhost (locally issued certificate, so the browser warns).
 For a public server set `SITE_ADDRESS` to your domain and `BIND=0.0.0.0`.
