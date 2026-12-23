@@ -84,7 +84,7 @@ Technology should serve humanity.
 
 ## Test status and known issues
 - 36 of 36 Django tests passed on PostgreSQL 18, Python 3.14 (Termux, Android).
-- CI passed on commit 0001f60 (GitHub Actions): Django tests, data upgrade and rollback, Docker Compose start and browser tests.
+- GitHub Actions runs the Django tests, data upgrade and rollback, Docker Compose start and browser tests on every push: [![build](https://github.com/allamohammed1/ghaith-pro/actions/workflows/build.yml/badge.svg)](https://github.com/allamohammed1/ghaith-pro/actions/workflows/build.yml)
 - On some phones the page header may stay fixed while scrolling.
 - No two-factor login, password recovery or self-registration. No independent security audit or load test.
 
@@ -97,6 +97,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
 ## Architecture
 Caddy (TLS) → Django + DRF → PostgreSQL. HTTP layer in `core/urls.py`, business rules in transactions in `core/services.py`, constraints and triggers in migrations.
+
+## Project structure
+    django_app/config/   settings, static pages and security headers
+    django_app/core/     models, business rules, API, agents, migrations and unit tests
+    django_app/core/web/ web client (no build step); i18n.js holds the English texts
+    tests/               browser and data-upgrade checks used by CI
+    docs/                development, agents and map guides
+
+The interface is available in Arabic and English. Without Docker, see the [development guide](docs/DEVELOPMENT.md).
 
 ## Run (Docker Compose)
 The Docker Compose start is checked in CI; it has not been tried on a production server.
@@ -151,7 +160,7 @@ No password reset, self-registration, MFA, push or email notifications (in-app l
     bash run-termux.sh test   # tests
 
 ## المؤلف
-alla mohammed
+alla mohammed. Contributors are listed on the [contributors page](https://github.com/allamohammed1/ghaith-pro/graphs/contributors).
 
 ## GHAITH Agent Center
 

@@ -41,6 +41,7 @@ urlpatterns = [path("", asset("index.html", "text/html")), path("app.js", asset(
                path("app.webmanifest", asset("app.webmanifest", "application/manifest+json")),
                path("hero.svg", asset("hero.svg", "image/svg+xml")), path("hub.js", asset("hub.js", "text/javascript")), path("theme.css", asset("theme.css", "text/css")), path("pulse.js", asset("pulse.js", "text/javascript")),
                path("notify.js", asset("notify.js", "text/javascript")),
+               path("i18n.js", asset("i18n.js", "text/javascript")),
                path("help", asset("help.html", "text/html")), path("help.js", asset("help.js", "text/javascript")),
                path("agents", asset("agents.html", "text/html")), path("agents.js", asset("agents.js", "text/javascript")),
                path("map", map_page), path("map.json", map_config), path("map.js", asset("map.js", "text/javascript")),

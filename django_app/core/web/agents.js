@@ -3,7 +3,7 @@ const token = sessionStorage.getItem("token");
 const STATE = {enabled: "مفعّل (يعمل عند الطلب)", disabled: "متوقف", isolated: "معزول"};
 const ROLE = {admin: "مدير", reviewer: "مراجع", org: "منظمة", beneficiary: "مستفيد"};
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
-const when = iso => new Date(iso).toLocaleString("ar-MA");
+const when = iso => new Date(iso).toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "ar-MA");
 
 async function api(path, body) {
   const res = await fetch("/api/v1/" + path, {method: body ? "POST" : "GET",

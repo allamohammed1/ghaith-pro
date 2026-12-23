@@ -11,7 +11,7 @@ en:{q:"Place name or: latitude, longitude",go:"Search",mode:"2D / 3D",measure:"M
 const query = new URLSearchParams(location.search), embed = query.has("embed");
 const phone = matchMedia("(pointer: coarse)").matches;
 if (embed) document.documentElement.classList.add("embed");
-let lang = query.get("lang") === "en" ? "en" : "ar", measuring = null;
+let lang = (query.get("lang") || localStorage.getItem("lang")) === "en" ? "en" : "ar", measuring = null;
 const t = k => T[lang][k];
 
 const BASES = {
@@ -189,7 +189,7 @@ camera.moveEnd.addEventListener(() => {
 $("base").onchange = () => setBase($("base").value);
 $("mode").onclick = () => scene.mode === C.SceneMode.SCENE3D ? scene.morphTo2D(1) : scene.morphTo3D(1);
 $("measure").onclick = () => { latest++; points.removeAll(); measuring = []; $("info").textContent = t("pick"); scene.requestRender(); };
-$("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; labels(); setBase($("base").value); $("info").textContent = ""; };
+$("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("lang", lang); labels(); setBase($("base").value); $("info").textContent = ""; };
 labels(); setBase("s2");
 if (embed) {
   const rail = document.createElement("div"); rail.id = "rail";

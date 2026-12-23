@@ -1,7 +1,7 @@
 """CI only, never on a real database: creates accounts with a public test password.
 Run: python manage.py shell < ../tests/e2e_seed.py"""
 from core import services
-from core.models import Organization, User
+from core.models import User
 
 PASSWORD = "Str0ng-pass-99x"
 

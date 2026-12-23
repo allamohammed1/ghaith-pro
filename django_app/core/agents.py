@@ -157,7 +157,7 @@ def create(actor, name, purpose, tools):
         with transaction.atomic():
             agent = Agent.objects.create(name=name, purpose=purpose, tools=_tools(tools), state="disabled")
     except IntegrityError:
-        raise ValidationError("agent exists")
+        raise ValidationError("agent exists") from None
     services._log(actor, "agent_create", agent, ",".join(agent.tools)[:300])
     return agent
 

@@ -19,7 +19,7 @@ const LISTS = {beneficiary:["requests"],reviewer:["requests","allocations"],org:
 const FORMS = {beneficiary:{submit:["category","quantity","description","contact"]},org:{receive_stock:["category","quantity","expires"]},reviewer:{},
 admin:{register_organization:["name","region"],create_user:["username","password","role","region","org_id"],
 set_active:["user_id","active","reason"],set_membership:["user_id","org_id"], set_region:["name","latitude","longitude","reason"]}};
-let categories = [], lang = "ar", user = null, token = sessionStorage.getItem("token");
+let categories = [], lang = localStorage.getItem("lang") === "en" ? "en" : "ar", user = null, token = sessionStorage.getItem("token");
 const EN = {person__username:"Beneficiary",request_id:"Request number",id:"Number",org_id:"Organization number",user_id:"User number",org:"Organization",offline:"Connection failed. Refresh the list before retrying.",empty:"No data",done:"Done"};
 const t = k => lang === "ar" ? AR[k] || k : EN[k] || k.replaceAll("_", " ");
 let drafts = {}, sent = null, renders = 0, lost = false;
@@ -361,5 +361,5 @@ async function render() {
     if (!stale()) restore();
   } catch (e) { if (!stale()) msg.textContent = e.message; }
 }
-document.getElementById("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; render(); };
+document.getElementById("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("lang", lang); render(); };
 render();

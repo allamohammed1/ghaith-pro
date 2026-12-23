@@ -6,7 +6,7 @@ Caddy (TLS) → Django + DRF → PostgreSQL. All under `django_app/`.
 - `config/`: settings, pages and security headers.
 - `core/urls.py`: API. `core/services.py`: business rules in transactions.
 - `core/agents.py`, `core/agents_engine.py`: rule-based agents (no language model).
-- `core/web/`: web client, no build step.
+- `core/web/`: web client, no build step. Arabic is the source language; add the English text of any new string to `core/web/i18n.js`.
 
 ## Setup
 Docker: see the README. Without Docker you need Python 3.12+ and PostgreSQL:

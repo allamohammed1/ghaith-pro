@@ -104,7 +104,7 @@ def submit(actor, category, region=None, quantity=1, description="", contact="")
             req = AssistanceRequest.objects.create(person=actor, category=category, region=own,
                                                    quantity=quantity, description=description, contact=contact)
     except IntegrityError:
-        raise ValidationError("invalid or duplicate active request")
+        raise ValidationError("invalid or duplicate active request") from None
     _log(actor, "submit", req, request=req.pk)
     return req
 
@@ -259,7 +259,7 @@ def appeal(actor, rid, reason):
         with transaction.atomic():
             _set(req, "submitted")
     except IntegrityError:
-        raise ValidationError("an active request already exists")
+        raise ValidationError("an active request already exists") from None
     _log(actor, "appeal", req, reason, req.pk)
     return req
 
@@ -320,7 +320,7 @@ def register_organization(actor, name, region):
         with transaction.atomic():
             org = Organization.objects.create(name=name, region=_region(region))
     except IntegrityError:
-        raise ValidationError("organization exists")
+        raise ValidationError("organization exists") from None
     _log(actor, "register_org", org, org=org.pk)
     return org
 
@@ -328,7 +328,7 @@ def _check_password(password, user):
     try:
         validate_password(password, user)
     except DjangoValidationError as exc:
-        raise ValidationError(exc.messages)
+        raise ValidationError(exc.messages) from exc
 
 @transaction.atomic
 def create_user(actor, username, password, role, region="", org_id=None):
@@ -346,7 +346,7 @@ def create_user(actor, username, password, role, region="", org_id=None):
             user = User.objects.create_user(username, password=password, role=role,
                                             region=_region(region), organization=org)
     except IntegrityError:
-        raise ValidationError("username exists")
+        raise ValidationError("username exists") from None
     _log(actor, "create_user", user, org=org_id)
     return user
 

@@ -10,7 +10,7 @@ class AgentFlows(TransactionTestCase):
     def setUp(self):
         org = Organization.objects.create(name="o", region="r", verified=True)
         make = lambda n, role, **kw: User.objects.create_user(n, password="Str0ng-pass-99x", role=role, **kw)
-        keeper = make("k", "org", organization=org)
+        make("k", "org", organization=org)
         self.admin, self.rev = make("a", "admin"), make("v", "reviewer", region="r")
         self.person = make("b", "beneficiary", region="r")
         Stock.objects.create(organization=org, category="food", received=5, available=5)

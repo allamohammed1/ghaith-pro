@@ -3,11 +3,11 @@ from django.test import override_settings
 import threading
 from django.core.cache import cache
 from django.db import IntegrityError, connections, transaction
-from django.test import TransactionTestCase, override_settings
+from django.test import TransactionTestCase
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.test import APIClient
 from . import services
-from .models import AssistanceRequest, Organization, Stock, User
+from .models import AssistanceRequest, Organization, User
 
 PASSWORD = "Str0ng-pass-99x"
 

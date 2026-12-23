@@ -8,12 +8,23 @@ function offerForm(need) {
     const l = el("label", label), i = el("input"); i.maxLength = max; i.required = required; l.append(i); form.append(l); return i;
   };
   const name = field("اسمك", 80, true), contact = field("هاتفك أو بريدك", 120, true), message = field("ماذا تستطيع أن تقدم؟", 300, false);
-  form.append(el("button", "أرسل عرض المساعدة"));
+  const send = el("button", "أرسل عرض المساعدة");
+  form.append(send);
   form.onsubmit = async e => {
     e.preventDefault();
-    const res = await fetch("/api/v1/public/offer", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({region: need.region, category: need.category, name: name.value, contact: contact.value, message: message.value})});
+    send.disabled = true;  // one offer per tap
+    let res;
+    try {
+      res = await fetch("/api/v1/public/offer", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({region: need.region, category: need.category, name: name.value, contact: contact.value, message: message.value})});
+    } catch {
+      msg.textContent = "تعذر الاتصال.";
+      send.disabled = false;
+      msg.scrollIntoView({block: "center"});
+      return;
+    }
     msg.textContent = res.ok ? "وصل عرضك، جزاك الله خيراً." : res.status === 429 ? "أرسلت عروضاً كثيرة، حاول لاحقاً." : "تعذر الإرسال.";
+    send.disabled = false;
     if (res.ok) form.remove();
     msg.scrollIntoView({block: "center"});
   };
@@ -21,7 +32,9 @@ function offerForm(need) {
 }
 
 async function load() {
-  const needs = await (await fetch("/api/v1/public/needs")).json();
+  const reply = await fetch("/api/v1/public/needs");
+  if (!reply.ok) throw new Error(reply.status);
+  const needs = await reply.json();
   if (!needs.length) box.append(el("p", "لا توجد احتياجات مفتوحة الآن."));
   for (const n of needs) {
     const card = el("article"), help = el("button", "أريد المساعدة");
