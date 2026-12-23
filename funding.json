@@ -1,0 +1,63 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Alla Mohammed",
+    "email": "REPLACE_WITH_YOUR_PUBLIC_CONTACT_EMAIL",
+    "description": "Independent developer and maintainer based in Morocco, maintaining GHAITH PRO, an open-source humanitarian operations and resource coordination platform. The project is pre-release and has not undergone an independent security audit; it is not intended for real beneficiary data or production humanitarian operations at this stage.",
+    "webpageUrl": {
+      "url": "https://github.com/allamohammed1"
+    }
+  },
+  "projects": [
+    {
+      "guid": "ghaith-pro",
+      "name": "GHAITH PRO",
+      "description": "An open-source humanitarian operations and resource coordination platform built with Python and Django. It is an early pre-release project intended to support the review and coordination of assistance requests, resources, organizations, and distribution workflows. It has not undergone an independent security audit and must not be used with real beneficiary data or in production operations until appropriate independent review and hardening are completed.",
+      "webpageUrl": {
+        "url": "https://github.com/allamohammed1/ghaith-pro"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/allamohammed1/ghaith-pro"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "humanitarian",
+        "aid-coordination",
+        "django",
+        "python",
+        "postgresql",
+        "open-source",
+        "resource-management"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "morocco-bank-transfer",
+        "type": "bank",
+        "description": "Bank transfer details for project support:\nCompte Chèque Particulier\nAccount holder: M Mohammed ALLA\nRIB: 011 640 0000272000010353 76\nIBAN: MA64 0116 4000 0027 2000 0103 5376\nBIC: BMCEMAMC",
+        "address": "Compte Chèque Particulier\nAccount holder: M Mohammed ALLA\nRIB: 011 640 0000272000010353 76\nIBAN: MA64 0116 4000 0027 2000 0103 5376\nBIC: BMCEMAMC"
+      }
+    ],
+    "plans": [
+      {
+        "guid": "project-sustainability",
+        "status": "active",
+        "name": "GHAITH PRO project sustainability",
+        "description": "One-time support for project sustainability and further development. A detailed, evidence-based budget can be provided if requested. The project is currently pre-release and is not production-ready.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "morocco-bank-transfer"
+        ]
+      }
+    ]
+  }
+}
