@@ -12,6 +12,10 @@ Our vision is to bring humanitarian services, beneficiaries, applications, inven
 
 We believe technology should not only organize information. It should help people understand, coordinate, make better-informed decisions, and deliver assistance with dignity.
 
+## Screenshots
+
+<p align="center"><img src="docs/screenshots/h.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/f.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/nc.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/bs.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/bn.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/ff.jpg" width="260" alt="GHAITH PRO screenshot"></p>
+
 ## Our Vision
 
 We are building a platform where every operational component is connected through a unified architecture and a consistent source of truth.
