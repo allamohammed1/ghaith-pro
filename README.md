@@ -11,7 +11,9 @@ GHAITH PRO is an open-source initiative focused on building a connected, intelli
 Our vision is to bring humanitarian services, beneficiaries, applications, inventory, warehouses, distribution, deliveries, geospatial intelligence, reporting, security, and AI-powered assistance together within one unified ecosystem.
 
 We believe technology should not only organize information. It should help people understand, coordinate, make better-informed decisions, and deliver assistance with dignity.
+## Project guide · دليل المشروع
 
+[Read the full guide · اقرأ الدليل الكامل](docs/PROJECT_GUIDE.md)
 ## Screenshots
 
 <p align="center"><img src="docs/screenshots/h.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/f.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/nc.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/bs.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/bn.jpg" width="260" alt="GHAITH PRO screenshot"> <img src="docs/screenshots/ff.jpg" width="260" alt="GHAITH PRO screenshot"></p>
